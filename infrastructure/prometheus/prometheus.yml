@@ -1,0 +1,43 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    monitor: 'topk-youtube-monitor'
+
+scrape_configs:
+  # API Gateway metrics
+  - job_name: 'api-gateway'
+    static_configs:
+      - targets: ['host.docker.internal:3000']
+    metrics_path: '/metrics'
+
+  # Query Service metrics
+  - job_name: 'query-service'
+    static_configs:
+      - targets: ['host.docker.internal:3000']
+    metrics_path: '/metrics'
+
+  # Ingestion Service metrics
+  - job_name: 'ingestion-service'
+    static_configs:
+      - targets: ['host.docker.internal:3100']
+    metrics_path: '/metrics'
+
+  # Aggregation Service metrics
+  - job_name: 'aggregation-service'
+    static_configs:
+      - targets: ['host.docker.internal:3200']
+    metrics_path: '/metrics'
+
+  # Kafka metrics
+  - job_name: 'kafka'
+    static_configs:
+      - targets:
+          - 'kafka-1:19092'
+          - 'kafka-2:19093'
+          - 'kafka-3:19094'
+
+  # Prometheus self-monitoring
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
